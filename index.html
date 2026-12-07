@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0c1118">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="N4 Tutor"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>N4 Tutor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700&display=swap">
+<style>
+:root{--bg:#0c1118;--card:#161d28;--ink:#e6eaf1;--mute:#8a94a6;--acc:#8fa8ee;--on:#0c1118;--line:#263040;--ok:#5cc08f;--bad:#e8806c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-accent="sakura"]{--acc:#f08cac}:root[data-accent="matcha"]{--acc:#8fcf9b}:root[data-accent="vermilion"]{--acc:#f09a85}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 62%),radial-gradient(800px 480px at -12% 108%,color-mix(in srgb,var(--acc) 10%,transparent),transparent 60%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.3px) 0 0/22px 22px}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 100px}
+h1,.big,.story{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+h1{font-size:1.5rem;margin:4px 0 14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mute);font:inherit;font-size:11px;line-height:1.2;display:flex;flex-direction:column;align-items:center;padding:4px 0;cursor:pointer}
+nav button .ni{display:flex;align-items:center;justify-content:center;width:58px;height:30px;border-radius:99px;margin-bottom:2px;transition:background .2s}
+nav button.on .ni{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav button.on{color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.row>.btn{min-height:44px}.btn.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.btn.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.sws{display:flex;gap:12px}.sws button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}.sws button.on{box-shadow:0 0 0 3px var(--ink)}
+.big{font-size:2.8rem;text-align:center;margin:14px 0;font-weight:700}
+.n{font-family:"Shippori Mincho B1",serif;font-size:2rem;font-weight:700;color:var(--acc);line-height:1.1}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;text-align:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,nav button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--acc)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%}
+textarea{min-height:90px;font-size:13px}
+.ok{border-color:var(--ok)!important;color:var(--ok)}.bad{border-color:var(--bad)!important;color:var(--bad)}
+.tag{font-size:.75rem;background:var(--line);padding:1px 8px;border-radius:99px;color:var(--mute)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}.li>div{flex:1}.li .btn{flex:none;padding:6px 10px}
+.mute{color:var(--mute)}.c{text-align:center}
+.opts{display:grid;gap:8px;margin:12px 0}
+.bars{display:flex;gap:6px;align-items:flex-end;height:90px}.bars div{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+label.s{display:block;margin:12px 0 4px;font-weight:600}
+.big rt{font-size:.3em;font-weight:500}
+#toast{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;top:calc(12px + env(safe-area-inset-top,0px));z-index:20;background:var(--ok);color:var(--on);padding:12px 14px;border-radius:12px;box-shadow:0 4px 16px #0004;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}#toast.err{background:var(--bad)}
+.fc{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fc-in{display:grid;transition:transform .55s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.fc-in.f{transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:44px 16px 20px;min-height:280px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.face.back{transform:rotateY(180deg)}
+.cnt{position:absolute;top:12px;left:12px;min-width:26px;height:26px;border-radius:99px;background:var(--line);color:var(--mute);font-size:.8rem;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.dots{position:absolute;top:14px;right:14px;color:var(--acc);letter-spacing:3px;font-size:.8rem}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.num{flex:none;min-width:30px;text-align:right;color:var(--mute);font-size:.8rem}
+.lv-N5{--lv:#5cc08f}.lv-N4{--lv:#b08cf0}.lv-N3{--lv:#f0a860}
+.gp{text-decoration:underline;text-decoration-color:var(--lv);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
+.badge{font-size:.7rem;font-weight:700;background:var(--lv);color:var(--on);border-radius:99px;padding:1px 8px;white-space:nowrap}
+#tmr{position:fixed;z-index:15;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .8s}
+#tmr.dim{opacity:.3}
+#tmr .tw{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.28);width:230px;padding:10px 12px}
+#tmr .th{display:flex;align-items:center;justify-content:space-between;cursor:grab;padding-bottom:6px;color:var(--mute);font-size:.8rem;touch-action:none}
+#tmr .tt{font-family:"Shippori Mincho B1",serif;font-size:2.5rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.2}
+#tmr .tp{display:flex;gap:6px;margin:8px 0}
+#tmr .tp .btn{flex:1;padding:4px 0;min-height:36px;font-size:.85rem}
+#tmr .tw .row .btn,#tmr .tw input{min-height:40px}
+#tmr .pill{display:flex;align-items:center;gap:6px;background:var(--acc);color:var(--on);border-radius:99px;padding:9px 15px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-variant-numeric:tabular-nums;font-weight:700;cursor:grab;touch-action:none}
+#tmr .pill.done{background:var(--bad);animation:tb 1s infinite}
+@keyframes tb{50%{opacity:.55}}
+.story{font-size:1.2rem;line-height:2.1;max-width:60ch;white-space:pre-line}
+mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px;cursor:pointer}
+#sw{min-height:44px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px}
+@media(min-width:800px){nav{top:0;bottom:auto;right:auto;width:150px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:calc(16px + env(safe-area-inset-top,0px)) 8px 16px}
+nav button{flex:none;flex-direction:row;gap:8px;padding:10px;text-align:left}nav button .ni{width:36px;margin:0}main{margin:0 0 0 170px;padding-bottom:40px}}
+</style></head><body>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="tmr"></div>
+<script>
+const $=s=>document.querySelector(s);
+const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const day=(d=new Date())=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const BS=50;
+const TOTAL=667,THEMES=["Home, family, household objects and daily routines","People, relationships, personality and emotions","School, education, learning and communication","Work, business, jobs and professional life","Food, cooking, shopping and money","Transportation, travel, directions and accommodation","Places, buildings, cities and public facilities","Nature, weather, seasons and environment","Body, health, exercise and physical conditions","Actions, movement, daily activities and experiences","Thinking, opinions, decisions and relationships between ideas","Time, frequency, quantity, measurements and counters","Adjectives, adverbs, expressions and social interactions","Honorifics, humble language, special expressions and remaining vocabulary"],NB=THEMES.length;
+/* ---- placeholder data (replaced when you import real words) ---- */
+const PH=(()=>{const j="ロレム イプサム ドロル シット アメット コンセク アディピ エリット セド エイウス テンポ マグナ".split(" "),
+k="ろれむ いぷさむ どろる しっと あめっと こんせく あでぃぴ えりっと せど えいうす てんぽ まぐな".split(" "),
+r="rorem ipusamu dororu shitto ametto konseku adipi erito sedo eiusu tenpo magana".split(" "),
+n="Lorem Ipsum Dolor Sit Amet Consectetur Adipiscing Elit Sed Eiusmod Tempor Magna".split(" "),
+pos=["noun","verb","i-adjective","noun"],cat=["Things","Actions","Descriptions","Time"];
+return [...Array(100)].map((_,i)=>{const b=i%12;return{id:"p"+i,ph:1,batch:Math.floor(i/BS)+1,jp:j[b]+(i+1),kana:k[b]+(i+1),ro:r[b]+(i+1),en:n[b]+" "+(i+1),tl:n[b]+" "+(i+1)+" (TL)",pos:pos[i%4],cat:cat[i%4]}})})();
+const PHS={};[1,2].forEach(b=>PHS[b]=PH.filter(w=>w.batch===b).map(w=>w.jp+"があります。").join("")+"Lorem ipsum dolor sit amet, consectetur adipiscing elit.");
+const PHSE=[
+["I have never eaten sushi, but I want to try it someday.",["私は","一度も","寿司を","食べたことが","ありませんが、","いつか","食べて","みたいです。"],["ので"]],
+["After I finish my homework, I plan to meet my friend at the station.",["宿題が","終わってから、","駅で","友達に","会う","つもりです。"],["を"]],
+["Because it rained yesterday, the game was cancelled.",["昨日は","雨が","降ったので、","試合は","中止に","なりました。"],["から"]],
+["If you take this medicine, I think you will feel better soon.",["この","薬を","飲めば、","すぐに","よくなると","思います。"],["飲んで"]],
+["My father always listens to the news on the radio while he eats breakfast.",["父は","いつも","朝ごはんを","食べながら、","ラジオで","ニュースを","聞いています。"],["が"]],
+["You must hand in the report by Friday, so please do not forget.",["金曜日までに","レポートを","出さなければ","なりませんから、","忘れないで","ください。"],["出して"]],
+["This restaurant seems to be very popular, so there are always many customers.",["この","レストランは","とても","人気が","あるようで、","いつも","お客さんが","たくさん","います。"],["を"]],
+["It is a little hot in this room, so may I open the window?",["この部屋は","少し","暑いので、","窓を","開けても","いいですか。"],["から"]],
+["The teacher made the students read the long story aloud in class.",["先生は","授業で","学生に","長い","話を","読ませました。"],["読まれました。"]],
+["It looks like it will snow tomorrow, so I will try to leave home early.",["明日は","雪が","降りそうなので、","早く","家を","出るように","します。"],["が"]]
+].map(x=>({ph:1,batch:0,en:x[0],tl:"",jp:x[1],extra:x[2]}));
+/* ---- state & storage (v2: separate parts, safe writes, backups) ---- */
+const APP_V='2.0 \u00b7 2026-12-07';
+const PARTS={vocab:['vocab','stories','sg','sents'],gram:['gram','gs'],mist:['mist','mf'],prog:['p','log'],set:['set']};
+let S=null;
+const STORE={ready:false,err:'',fail:'',q:Promise.resolve(),t:0,saved:0,lastBak:0,persist:null,rev:{},last:{}};
+const DB={db:null,mode:'idb'};
+function normalize(o){o.vocab=o.vocab||[];o.stories=o.stories||{};o.sg=o.sg||{};o.gram=o.gram||[];o.gs=o.gs||{};o.mist=o.mist||[];o.mf=o.mf||{};o.sents=o.sents||[];o.p=o.p||{};o.log=o.log||{};o.set=Object.assign({disp:'kanji',rom:true,tl:true,goal:20,furi:true,fs:'16px'},o.set||{});o.vocab.forEach((w,i)=>{if(!w.batch)w.batch=Math.floor(i/BS)+1});return o}
+const freshState=()=>normalize({vocab:PH,stories:PHS,sents:PHSE});
+function idbOpen(){return new Promise((res,rej)=>{if(typeof indexedDB==='undefined'){rej(new Error('no indexedDB'));return}let r;try{r=indexedDB.open('n4tutor',1)}catch(x){rej(x);return}r.onupgradeneeded=()=>{r.result.createObjectStore('kv')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))})}
+const kvGet=k=>DB.mode==='idb'?new Promise((res,rej)=>{const q=DB.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}):Promise.resolve().then(()=>{const v=localStorage.getItem('n4v2:'+k);return v==null?undefined:JSON.parse(v)});
+const kvSet=(k,v)=>DB.mode==='idb'?new Promise((res,rej)=>{const t=DB.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}):Promise.resolve().then(()=>localStorage.setItem('n4v2:'+k,JSON.stringify(v)));
+const kvDel=k=>DB.mode==='idb'?new Promise((res,rej)=>{const t=DB.db.transaction('kv','readwrite');t.objectStore('kv').delete(k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)}):Promise.resolve().then(()=>localStorage.removeItem('n4v2:'+k));
+const partOf=k=>{const o={};PARTS[k].forEach(f=>{o[f]=S[f]});return o};
+const cnt=()=>({words:S.vocab.length,sentences:S.sents.length,grammar:S.gram.length,mistakes:S.mist.length});
+async function doFlush(){if(!STORE.ready||STORE.err||!S)return;let wrote=false;
+ for(const k in PARTS){const obj=partOf(k),s=JSON.stringify(obj);if(s===STORE.last[k])continue;
+  try{const cur=await kvGet(k);
+   if(cur&&cur.rev!==STORE.rev[k]){Object.assign(S,cur.data);STORE.rev[k]=cur.rev;STORE.last[k]=JSON.stringify(partOf(k));Q=[];qz=null;sb=null;toast('\u26a0 Another copy of the app changed your '+k+' data, so I reloaded the newer version.',true);render();continue}
+   const rv=(STORE.rev[k]||0)+1;await kvSet(k,{rev:rv,t:Date.now(),data:obj});STORE.rev[k]=rv;STORE.last[k]=s;STORE.saved=Date.now();STORE.fail='';wrote=true}
+  catch(x){STORE.fail=String(x&&x.message||x);toast('\u274c Could not save: '+STORE.fail,true)}}
+ if(wrote&&Date.now()-STORE.lastBak>216e5)backupNow('auto')}
+function flushNow(){clearTimeout(STORE.t);STORE.q=STORE.q.then(doFlush).catch(()=>{});return STORE.q}
+function save(){if(!STORE.ready||STORE.err)return;clearTimeout(STORE.t);STORE.t=setTimeout(flushNow,250)}
+async function backupNow(reason){if(!STORE.ready||STORE.err||!S)return;const snap=JSON.stringify(S),counts=cnt();
+ try{const t=Date.now(),max=DB.mode==='idb'?5:1;const m=(await kvGet('bakmeta'))||[];await kvSet('bak:'+t,{snap});m.unshift({t,reason,counts});while(m.length>max){const o=m.pop();await kvDel('bak:'+o.t)}await kvSet('bakmeta',m);STORE.lastBak=t}catch(x){}}
+async function restoreBak(t){try{const r=await kvGet('bak:'+t);if(!r)throw new Error('backup missing');await backupNow('before restore');S=normalize(JSON.parse(r.snap));Object.keys(PARTS).forEach(k=>{STORE.last[k]=''});Q=[];qz=null;sb=null;await flushNow();toast('\u2705 Backup restored');render()}catch(x){toast('\u274c Restore failed: '+(x.message||x),true)}}
+let rT=0;
+function askRestore(t){if(rT===t){rT=0;restoreBak(t)}else{rT=t;toast('Tap Restore again to replace your current data with this backup.')}}
+async function loadBaks(){const el=$('#baks');if(!el)return;try{const m=(await kvGet('bakmeta'))||[];el.innerHTML=m.length?m.map(b=>`<div class="li"><div><b>${new Date(b.t).toLocaleString()}</b><br><span class="mute" style="font-size:.85rem">${e(b.reason)} \u00b7 ${b.counts.words} words, ${b.counts.grammar} grammar, ${b.counts.mistakes} mistakes</span></div><button class="btn" onclick="askRestore(${b.t})">Restore</button></div>`).join(''):'<span class="mute">No backups yet. One is made automatically every few hours and before imports.</span>'}catch(x){el.textContent='Could not read backups'}}
+function startFresh(){STORE.err='';S=freshState();STORE.ready=true;Object.keys(PARTS).forEach(k=>{STORE.rev[k]=STORE.rev[k]||0;STORE.last[k]=''});save();render()}
+async function boot(){
+ try{DB.db=await idbOpen()}catch(x){DB.mode='ls'}
+ try{if(navigator.storage&&navigator.storage.persist)STORE.persist=await navigator.storage.persist()}catch(x){}
+ try{
+  const keys=Object.keys(PARTS),recs={};for(const k of keys)recs[k]=await kvGet(k);
+  const meta=await kvGet('meta');
+  if(!meta&&keys.every(k=>!recs[k])){
+   let old=null;try{old=JSON.parse(localStorage.getItem('n4app'))}catch(x){}
+   S=(old&&old.vocab)?normalize(old):freshState();
+   keys.forEach(k=>{STORE.rev[k]=0;STORE.last[k]=''});
+   STORE.ready=true;await flushNow();await kvSet('meta',{created:Date.now(),v:APP_V,from:(old&&old.vocab)?'old-copy':'new'})
+  }else{
+   S=normalize({});keys.forEach(k=>{const r=recs[k];if(r){Object.assign(S,r.data);STORE.rev[k]=r.rev}else STORE.rev[k]=0});
+   normalize(S);keys.forEach(k=>{STORE.last[k]=recs[k]?JSON.stringify(partOf(k)):''});STORE.ready=true}
+  const bm=(await kvGet('bakmeta'))||[];STORE.lastBak=bm.length?bm[0].t:0;
+ }catch(x){STORE.err=String(x&&x.message||x);if(!S)S=normalize({})}
+ render();tRender();if(TM.on)tWake()}
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden&&STORE.ready)flushNow()});
+if(typeof addEventListener==='function')addEventListener('pagehide',()=>{if(STORE.ready)flushNow()});
+const banner=()=>STORE.err?`<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">\u26a0 Saved data could not be read</b><p class="mute">${e(STORE.err)}. Nothing was changed or saved. Do not import anything yet.</p><div class="row"><button class="btn" onclick="location.reload()">Retry</button><button class="btn bad" onclick="startFresh()">Start fresh (erases)</button></div></div>`:(STORE.fail?`<div class="card mute" style="border-color:var(--bad)">\u274c Last save failed: ${e(STORE.fail)}</div>`:'');
+const P=id=>S.p[id]||(S.p[id]={st:'',seen:0,ok:0,bad:0,bm:0});
+const disp=w=>S.set.disp==='kana'?w.kana:w.jp;
+const stOf=w=>{const p=S.p[w.id];return !p||!p.st?'new':p.st==='e'?'learned':'learning'};
+const bs=()=>[...new Set(S.vocab.map(w=>w.batch))].sort((a,b)=>a-b);
+const inB=()=>S.vocab.filter(w=>!cb||w.batch===cb);
+const bump=()=>{S.log[day()]=(S.log[day()]||0)+1};
+function streak(){let d=new Date(),n=0;if(!S.log[day(d)])d.setDate(d.getDate()-1);while(S.log[day(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+let sbSet=0,sub=0,incl=false,rs={e:0,h:0},im='s',qm='m',sb=null,bt='words',view='home',cb=1,Q=[],qi=0,flip=false,dir=0,qz=null,lf={q:'',cat:'',st:''},msg='',rst=0;
+const NAV=[['home','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5a1 1 0 0 0 1 1H10v-5.5h4v5.5h3.5a1 1 0 0 0 1-1V10"/>','Home'],
+['study','<rect x="3.5" y="7" width="13" height="13" rx="2"/><path d="M7.5 4h11a2 2 0 0 1 2 2v10.5"/><path d="M7 12h6M7 15.5h4"/>','Study'],
+['quiz','<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/>','Quiz'],
+['lib','<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6"/>','Library'],
+['stats','<path d="M5 20v-8M12 20V4M19 20v-5"/>','Stats'],
+['set','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>','Settings']];
+function go(v){if(v!=='quiz')sbSet=0;view=v;if(v==='study'&&!Q.length)buildQ();msg='';rst=0;render();scrollTo(0,0)}
+function openB(b){sbSet=0;cb=b;sub=0;incl=false;Q=[];qz=null;sb=null;view='batch';render();scrollTo(0,0)}
+function setb(v){sbSet=0;cb=+v;sub=0;incl=false;Q=[];qz=null;sb=null;go(view)}
+const bsel=()=>`<select onchange="setb(this.value)"><option value="0" ${cb?'':'selected'}>All batches</option>${bs().map(b=>`<option value="${b}" ${cb===b?'selected':''}>Batch ${b}</option>`).join('')}</select>`;
+function render(){
+ if(!S){$('#v').innerHTML='<div class="card c mute">Loading…</div>';return}
+ 
+ if(S.set.accent&&S.set.accent!=='indigo')document.documentElement.dataset.accent=S.set.accent;else delete document.documentElement.dataset.accent;
+ const rs=document.documentElement.style;if(rs)rs.fontSize=S.set.fs||'16px';
+ $('#nav').innerHTML=NAV.map(n=>`<button class="${view===n[0]||(view==='batch'&&n[0]==='home')||(view==='gram'&&n[0]==='set')?'on':''}" onclick="go('${n[0]}')"><span class="ni"><svg viewBox="0 0 24 24" aria-hidden="true">${n[1]}</svg></span>${n[2]}</button>`).join('');
+ $('#v').innerHTML=`<div style="text-align:right"><button class="btn" style="padding:4px 10px;font-size:.8rem" onclick="setv('tl',!S.set.tl)">Tagalog: ${S.set.tl?'On':'Off'}</button> <button class="btn" style="padding:4px 10px;font-size:.8rem" onclick="setv('furi',S.set.furi===false)">Furigana: ${S.set.furi===false?'Off':'On'}</button></div>`+banner()+V[view]();
+ if(view==='set')loadBaks()}
+const V={};
+V.home=()=>{const t=S.log[day()]||0,g=S.set.goal,ph=S.vocab.some(w=>w.ph);return `
+<h1>N4 Tutor</h1>
+${ph?`<div class="card mute">Placeholder words and stories are loaded. Import your real N4 list in Settings.</div>`:''}
+<div class="grid"><div class="card"><b>Today</b><div class="bar"><i style="width:${Math.min(100,t/g*100)}%"></i></div>${t} / ${g} cards</div><div class="card"><div class="n">${streak()}</div>Day streak</div></div>
+<h1 style="margin-top:20px">Batches</h1>
+${[...Array(Math.max(NB,...bs(),0))].map((_,i)=>{const b=i+1,ws=S.vocab.filter(w=>w.batch===b),l=ws.filter(w=>stOf(w)==='learned').length,n=ws.length;return `<div class="card" style="${n?'cursor:pointer':'opacity:.55'}" ${n?`onclick="openB(${b})"`:''}><div class="row"><b>Batch ${b}</b><span class="mute" style="text-align:right">${n?n+' words':'Not imported yet'}</span></div><div class="mute" style="font-size:.85rem">${e(THEMES[i]||'')}</div>${n?`<div class="bar"><i style="width:${l/n*100}%"></i></div><span class="mute">${l} / ${n} learned${S.stories[b]?' · story':''}</span>`:''}</div>`}).join('')}`};
+function hl(t,ws){const m={};ws.forEach(w=>{m[w.jp]=w;m[w.kana]=w});const k=Object.keys(m).filter(Boolean).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ return k.length?e(t).replace(new RegExp(k.join('|'),'g'),x=>`<mark onclick="sw('${m[x].id}')">${x}</mark>`):e(t)}
+const KJ=/[\u4e00-\u9fff]/;
+const GRAM=[
+["～そうだ (looks like)","looks like; seems about to (by appearance)","V-stem / adj stem + そうだ","雨が降りそうです。 It looks like it will rain."],
+["～そうだ (I heard)","I heard that (hearsay)","plain form + そうだ","明日は雪が降るそうです。 I heard it will snow tomorrow."],
+["～ようだ / ～みたいだ","seems like; looks as if","plain form + ようだ / みたいだ","彼は疲れているようです。 He seems tired."],
+["～らしい","apparently; it seems (hearsay)","plain form + らしい","この店は人気があるらしい。 Apparently this shop is popular."],
+["～ば","if (conditional)","V-ば form / い-adj → ければ","安ければ買います。 If it is cheap, I will buy it."],
+["～たら","if / when (after doing)","plain past + ら","着いたら電話します。 I will call when I arrive."],
+["～なら","if (that is the case)","plain form + なら","行くなら、早く行きましょう。 If you are going, let us go early."],
+["～と","if / whenever (natural result)","dictionary form + と","春になると、花が咲きます。 When spring comes, flowers bloom."],
+["～ても","even if; even though","て-form + も","雨が降っても行きます。 I will go even if it rains."],
+["～のに","although; even though","plain form + のに","勉強したのに、わかりません。 Although I studied, I do not understand."],
+["～ので","because (soft reason)","plain form + ので","暑いので、窓を開けました。 Because it was hot, I opened the window."],
+["～ため(に)","because of; in order to","noun + の / plain form + ため","病気のため、休みました。 I took a day off because of illness."],
+["～ように","so that; please make sure to","dictionary / ない form + ように","忘れないようにメモします。 I will note it so I do not forget."],
+["～ようにする","try to (make it a habit)","dictionary / ない form + ようにする","毎日野菜を食べるようにしています。 I try to eat vegetables every day."],
+["～ようになる","come to; become able to","dictionary form + ようになる","日本語が話せるようになりました。 I became able to speak Japanese."],
+["～ことにする","decide to","dictionary / ない form + ことにする","来月から運動することにしました。 I decided to exercise from next month."],
+["～ことになる","it has been decided; it turns out","dictionary / ない form + ことになる","来年東京へ行くことになりました。 It has been decided I will go to Tokyo next year."],
+["～ことがある","sometimes there are times when","dictionary / ない form + ことがある","朝ごはんを食べないことがあります。 Sometimes I skip breakfast."],
+["～たことがある","have done (experience)","plain past + ことがある","富士山に登ったことがあります。 I have climbed Mt. Fuji."],
+["～ことができる","can; be able to","dictionary form + ことができる","ピアノを弾くことができます。 I can play the piano."],
+["～かもしれない","might; maybe","plain form + かもしれない","明日は雨かもしれません。 It might rain tomorrow."],
+["～はずだ","should be; expected to","plain form + はずだ","彼はもう着いているはずです。 He should have arrived already."],
+["～つもりだ","intend to","dictionary / ない form + つもりだ","夏休みに旅行するつもりです。 I intend to travel in the summer vacation."],
+["～と思う","I think that","plain form + と思う","彼は来ると思います。 I think he will come."],
+["～と言う","say that","plain form + と言う","先生は明日休みだと言いました。 The teacher said tomorrow is a holiday."],
+["～てあげる / くれる / もらう","do a favor (give / receive)","て-form + あげる / くれる / もらう","友達が荷物を持ってくれました。 My friend carried my bag for me."],
+["～させる (causative)","make / let someone do","V-ない stem + させる","先生は学生に本を読ませました。 The teacher made the students read."],
+["～られる (passive)","be done (by someone)","V-ない stem + れる / られる","弟に本を壊されました。 My book was broken by my little brother."],
+["～なければならない","must; have to","V-ない stem + なければならない","薬を飲まなければなりません。 I must take medicine."],
+["～なくてもいい","do not have to","V-ない stem + なくてもいい","明日は来なくてもいいです。 You do not have to come tomorrow."],
+["～てもいい / ～てはいけない","may / must not","て-form + もいい / はいけない","ここで写真を撮ってもいいですか。 May I take photos here?"],
+["～ておく","do in advance; leave as is","て-form + おく","旅行の前にホテルを予約しておきます。 I will book the hotel in advance."],
+["～てしまう","end up doing; finish completely","て-form + しまう","財布を忘れてしまいました。 I ended up forgetting my wallet."],
+["～てみる","try doing","て-form + みる","この料理を食べてみてください。 Please try this dish."],
+["～ていく / ～てくる","keep on; start to (change over time)","て-form + いく / くる","寒くなってきました。 It has started to get cold."],
+["～ながら","while doing","V-stem + ながら","音楽を聞きながら勉強します。 I study while listening to music."],
+["～たまま","leave as it is","plain past / ない form + まま","窓を開けたまま寝ました。 I slept with the window left open."],
+["～すぎる","too much","V-stem / adj stem + すぎる","食べすぎました。 I ate too much."],
+["～やすい / ～にくい","easy / hard to do","V-stem + やすい / にくい","このペンは書きやすいです。 This pen is easy to write with."],
+["～はじめる / ～おわる / ～つづける","begin / finish / continue","V-stem + はじめる / おわる / つづける","雨が降りはじめました。 It started to rain."],
+["～たばかり","have just done","plain past + ばかり","起きたばかりです。 I just woke up."],
+["～たところだ","have just now done","plain past + ところだ","今帰ったところです。 I have just returned."],
+["～ているところだ","in the middle of doing","て-form + いるところだ","今ご飯を食べているところです。 I am in the middle of eating."],
+["～間に","while (during a period)","plain form / noun + の + 間に","寝ている間に雨が降りました。 It rained while I was sleeping."],
+["～うちに","while still; before it changes","plain form / noun + の + うちに","暖かいうちに出かけましょう。 Let us go out while it is still warm."],
+["～かどうか / ～か (embedded question)","whether or not; whether","plain form + かどうか / か","行くかどうか、まだ決めていません。 I have not decided whether to go."],
+["お～になる / お～する","honorific / humble form","お + V-stem + になる / する","先生はもうお帰りになりました。 The teacher has already gone home."],
+["～(よ)うと思う","I am thinking of doing","volitional form + と思う","週末に映画を見ようと思います。 I am thinking of watching a movie this weekend."],
+["～ほうがいい","had better","plain past / dictionary + ほうがいい","早く寝たほうがいいですよ。 You had better go to bed early."],
+["～た後で","after doing","plain past + 後で","食べた後で、歯をみがきます。 I brush my teeth after eating."],
+["～てから","after doing; and then","て-form + から","宿題をしてから、遊びます。 I play after doing my homework."],
+["～とき","when; at the time of","plain form / noun + の + とき","暇なとき、本を読みます。 When I am free, I read books."]
+];
+let libTab='w',mSec='',mq='',mHide=false;
+let gq='',gLv='';
+const GT={N5:45,N4:125,N3:0},LV={N5:0,N4:1,N3:2};
+const gc=l=>S.gram.filter(z=>z.level===l).length;
+const normG=s=>String(s||'').replace(/\(.*?\)|\uff08.*?\uff09/g,'').replace(/[\uff5e\u301c~\s]/g,'');
+const gBase=()=>S.gram.length?S.gram:GRAM.map(g=>{const ex=g[3],i=ex.indexOf(' ');return{level:'N4',no:0,pattern:g[0],meaning:g[1],form:g[2],tl:'',examples:[{jp:ex.slice(0,i),en:ex.slice(i+1)}],note:''}});
+const gList=()=>gBase().slice().sort((a,b)=>(LV[a.level]-LV[b.level])||(a.no-b.no));
+const gKey=z=>z.level+'|'+normG(z.pattern);
+function gLookup(t){const raw=String(t||'').split(' \u2014 ')[0].trim(),p=normG(raw);if(!p)return null;const b=gBase();return b.find(z=>z.pattern===raw)||b.find(z=>String(z.pattern).split(/[\/\uff0f]/).some(x=>normG(x)===p))||null}
+const gTag=g=>{const s=String(g||''),pat=s.split(' \u2014 ')[0],it=gLookup(s);return `<span class="${it?'gp lv-'+it.level:''}">${e(pat)}</span>${e(s.slice(pat.length))}${it?` <span class="badge lv-${it.level}">${it.level}</span>`:''}`};
+const gCard=(z,i)=>{const done=S.gs[gKey(z)];return `<div class="card lv-${z.level}"><div class="row" style="margin-bottom:8px"><span><span class="badge">${z.level}</span>${z.no?` <span class="mute">#${z.no}</span>`:''}</span><button class="btn" style="flex:none;min-height:0;padding:4px 10px;font-size:.85rem" onclick="gStud(${i})">${done?'\u2611 Studied':'\u2610 Studied'}</button></div><div class="gp" style="font-size:1.2rem">${e(z.pattern)}</div><div style="margin-top:6px">${e(z.meaning)}</div>${S.set.tl&&z.tl?`<div class="mute">${e(z.tl)}</div>`:''}<div class="mute" style="font-size:.85rem">${e(z.form)}</div>${(z.examples||[]).map(x=>`<p style="margin:8px 0 0">${e(x.jp)}<br><span class="mute">${e(x.en)}</span></p>`).join('')}${z.note?`<div class="mute" style="font-size:.85rem;margin-top:8px">\ud83d\udca1 ${e(z.note)}</div>`:''}</div>`};
+const gFil=()=>{const q=gq.toLowerCase();return gList().map((z,i)=>({z,i})).filter(({z})=>(!gLv||z.level===gLv)&&(!q||[z.pattern,z.meaning,z.form,z.tl,z.note,...(z.examples||[]).flatMap(x=>[x.jp,x.en])].join(' ').toLowerCase().includes(q)))};
+const gRows=L=>L.length?L.map(({z,i})=>gCard(z,i)).join(''):'<div class="card c mute">No pattern found.</div>';
+function gl(){$('#gl').innerHTML=gRows(gFil())}
+function gStud(i){const z=gList()[i],k=gKey(z);if(S.gs[k])delete S.gs[k];else S.gs[k]=1;save();render()}
+function openG(g){const it=gLookup(g);gLv='';gq=it?it.pattern:String(g||'').split(' \u2014 ')[0];go('gram')}
+V.gram=()=>{const all=gList(),built=!S.gram.length,stu=all.filter(z=>S.gs[gKey(z)]).length;
+ return `<button class="btn" onclick="go('set')" style="margin-bottom:10px">\u2190 Settings</button><h1>Grammar</h1>
+${built?`<div class="card mute">Built-in starter list (${all.length} patterns). Import your grammar files in Settings to replace it.</div>`:''}
+<div class="row" style="margin-bottom:10px"><button class="btn ${gLv?'':'p'}" onclick="gLv='';render()">All<br><small>${all.length}</small></button>${['N5','N4','N3'].map(l=>{const c=all.filter(z=>z.level===l),d=c.filter(z=>S.gs[gKey(z)]).length;return `<button class="btn lv-${l} ${gLv===l?'p':''}" style="border-bottom:3px solid var(--lv)" onclick="gLv='${l}';render()">${l}<br><small>${c.length}${!built&&GT[l]?'/'+GT[l]:''} \u00b7 \u2713${d}</small></button>`}).join('')}</div>
+<input placeholder="Search pattern, meaning or example" value="${e(gq)}" oninput="gq=this.value;gl()"><div class="mute" style="margin:8px 0">${stu} studied</div><div id="gl">${gRows(gFil())}</div>`};
+const rb=w=>S.set.furi!==false&&KJ.test(w.jp)&&w.kana?`<ruby>${e(w.jp)}<rt>${e(w.kana)}</rt></ruby>`:e(w.jp);
+const dispH=w=>S.set.disp==='kana'?e(w.kana):rb(w);
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.className='show'+(bad?' err':'');clearTimeout(toast._t);toast._t=setTimeout(()=>{t.className=''},6000)}
+function story(t,ws){
+ const ann=[],re=/([\u4e00-\u9fff\u3005]+)\[([^\]]+)\]/g;let plain='',last=0,r;
+ while((r=re.exec(t))){plain+=t.slice(last,r.index);ann.push({s:plain.length,e:plain.length+r[1].length,rd:r[2]});plain+=r[1];last=re.lastIndex}
+ plain+=t.slice(last);
+ const m={},bad=new Set(),put=(k,w)=>{if(!k)return;if(m[k]&&m[k]!==w)bad.add(k);m[k]=m[k]||w};
+ const sfx=new Set();ws.forEach(w=>{const p=w.pos||'',j=w.jp.replace(/^[～〜~]/,'');if(j!==w.jp)sfx.add(j);put(j,w);if(j===w.jp)put(w.kana,w);
+  if(/verb group 3/.test(p)&&j.endsWith('する'))put(j.slice(0,-2),w);
+  else if(/verb|i-adjective/.test(p)&&j.length>1&&/[るうくぐすつぬぶむい]$/.test(j))put(j.slice(0,-1),w)});
+ bad.forEach(k=>delete m[k]);
+ const ks=Object.keys(m).filter(x=>x.length>1||KJ.test(x)).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),mk=[];
+ if(ks.length){const mr=new RegExp(ks.join('|'),'g');let x;while((x=mr.exec(plain))){const w=x[0],o=x.index;if(!sfx.has(w)&&KJ.test(w)&&(KJ.test(plain[o-1]||'')||KJ.test(plain[o+w.length]||'')))continue;mk.push({s:o,e:o+w.length,id:m[w].id})}}
+ mk.forEach(k=>{const a=ann.find(a=>a.s<k.s&&k.s<a.e);if(a)k.s=a.s;const b=ann.find(a=>a.s<k.e&&k.e<a.e);if(b)k.e=b.e});
+ const ar=S.set.furi===false?[]:ann;let out='',mi=0,open=false,cur,cs=null;
+ for(let i=0;i<=plain.length;i++){
+  if(cs&&i===cs.e){out+='<rt>'+e(cs.rd)+'</rt></ruby>';cs=null}
+  if(open&&i===cur.e){out+='</mark>';open=false}
+  while(mi<mk.length&&mk[mi].s<i)mi++;
+  if(!open&&mi<mk.length&&mk[mi].s===i){cur=mk[mi++];open=true;out+=`<mark onclick="sw('${cur.id}')">`}
+  const a=ar.find(a=>a.s===i);if(a&&!cs){cs=a;out+='<ruby>'}
+  if(i<plain.length)out+=e(plain[i])}
+ return out}
+function sw(id){const w=S.vocab.find(x=>x.id===id);$('#sw').innerHTML=`<b>${e(disp(w))}</b> ${e(w.kana)}${S.set.rom?' · '+e(w.ro):''}<br>${e(w.en)}${S.set.tl&&w.tl?' · '+e(w.tl):''}`}
+V.batch=()=>{const ws=S.vocab.filter(w=>w.batch===cb),st=S.stories[cb];return `
+<button class="btn" onclick="go('home')" style="margin-bottom:10px">← Batches</button>
+<h1>Batch ${cb}</h1>
+<div class="row" style="margin-bottom:12px"><button class="btn p" onclick="go('study')">Flashcards</button><button class="btn" onclick="go('quiz')">Quiz</button></div>
+<div class="row" style="margin-bottom:12px"><button class="btn ${bt==='words'?'p':''}" onclick="bt='words';render()">Words</button><button class="btn ${bt==='story'?'p':''}" onclick="bt='story';render()">Story</button></div>
+${bt==='words'?`<div class="card"><b>${ws.length} words</b>${ws.map(w=>`<div class="li"><div><b>${e(disp(w))}</b> <span class="tag">${e(w.pos)}</span><br><span class="mute">${e(w.kana)}${S.set.rom?' · '+e(w.ro):''} · ${e(w.en)}${S.set.tl&&w.tl?' · '+e(w.tl):''}</span></div><span class="tag ${stOf(w)==='learned'?'ok':''}">${stOf(w)}</span></div>`).join('')}</div>`:(st?`<div id="sw" class="mute">Tap a highlighted word to see its meaning.</div><div class="card story">${story(st,ws)}</div>${(S.sg[cb]||[]).length?`<div class="card"><b>📖 Grammar in this story</b><div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${S.sg[cb].map((g,i)=>`<button class="btn" style="text-align:left;font-size:.9rem;min-height:0;padding:8px 10px" onclick="openG(S.sg[cb][${i}])">${gTag(g)} ›</button>`).join('')}</div></div>`:''}`:`<div class="card c mute">No story for this batch yet. Add one in Settings.</div>`)}`};
+const bw=()=>S.vocab.filter(w=>w.batch===cb);
+const setW=()=>bw().slice(sub*20,sub*20+20);
+function shown(){const w=Q[qi];if(w){const p=P(w.id);p.fc=(p.fc||0)+1;save()}}
+function buildQ(){if(!cb||!bw().length)cb=bs()[0]||1;Q=setW().filter(w=>incl||stOf(w)!=='learned');qi=0;flip=false;rs={e:0,h:0};shown()}
+function setS(v){cb=+v;sub=0;incl=false;Q=[];go('study')}
+function setSub(k){sub=k;incl=false;Q=[];go('study')}
+function flipC(){flip=!flip;const c=$('#fci');if(c)c.classList.toggle('f',flip);const r=$('#rt');if(r)r.style.visibility=flip?'visible':'hidden'}
+function rate(r){const w=Q[qi],p=P(w.id);p.seen=(p.seen||0)+1;
+ if(r==='e'){p.ok++;p.ez=(p.ez||0)+1;rs.e++;if(p.ez>=3){p.st='e';toast('\u2705 '+w.jp+' moved to Learned')}else p.st='l'}
+ else{p.bad++;p.ez=0;p.st='h';rs.h++;Q.splice(Math.min(qi+4,Q.length),0,w)}
+ bump();save();qi++;flip=false;shown();render()}
+function bm(id){const p=P(id);p.bm=p.bm?0:1;save();render()}
+V.study=()=>{
+ const bl=bs();if(!bl.length)return `<h1>Study</h1><div class="card c mute">No words yet. Import some in Settings.</div>`;
+ if(!cb||!bl.includes(cb))cb=bl[0];
+ const all=bw(),nset=Math.ceil(all.length/20);if(sub>=nset)sub=0;
+ const head=`<h1>Study</h1><select onchange="setS(this.value)" style="margin-bottom:10px">${bl.map(b=>`<option value="${b}" ${b===cb?'selected':''}>Batch ${b}</option>`).join('')}</select>
+<div class="row" style="margin-bottom:12px">${[...Array(nset)].map((_,k)=>{const ws=all.slice(k*20,k*20+20),l=ws.filter(w=>stOf(w)==='learned').length;return `<button class="btn ${k===sub?'p':''}" onclick="setSub(${k})">Set ${k+1}<br><small>${k*20+1}\u2013${k*20+ws.length} \u00b7 ${l}/${ws.length}</small></button>`}).join('')}</div>`;
+ const fin=()=>{const ws=setW(),ns=S.sents.filter(s=>s.batch===cb&&sSet(s)===sub+1).length,left=ws.filter(w=>stOf(w)!=='learned').length;return left===0?`<div class="card c"><div class="big">\ud83c\udf89</div><b>Set ${sub+1} complete</b><br><span class="mute">All ${ws.length} words learned</span><br><br>${ns?`<button class="btn p" style="width:100%;margin-bottom:8px" onclick="startSbSet(${sub+1})">Sentence builder · ${Math.min(10,ns)} sentences</button>`:`<div class="mute" style="margin-bottom:8px;font-size:.85rem">No sentences for this set yet.</div>`}<div class="row"><button class="btn" onclick="incl=true;Q=[];go('study')">Review learned</button>${sub+1<nset?`<button class="btn" onclick="setSub(${sub+1})">Next set</button>`:''}</div></div>`:`<div class="card c"><b>Round done</b><br><span class="mute">${rs.e} easy \u00b7 ${rs.h} difficult \u00b7 ${left} left to learn</span><br><br><button class="btn p" style="width:100%" onclick="Q=[];go('study')">Next round</button></div>`};
+ if(!Q.length||qi>=Q.length)return head+fin();
+ const w=Q[qi],p=S.p[w.id]||{},q=dir?e(w.en):dispH(w),ez=Math.min(3,p.ez||0);
+ const meta=`<span class="cnt" title="Times shown">${p.fc||1}</span><span class="dots" title="Easy presses">${'\u25cf'.repeat(ez)}${'\u25cb'.repeat(3-ez)}</span>`;
+ return head+`<div class="bar" style="margin:0 0 10px"><i style="width:${qi/Q.length*100}%"></i></div>
+<div class="row" style="margin-bottom:8px"><span class="mute">${qi+1} / ${Q.length}</span><button class="btn" onclick="dir=1-dir;render()">${dir?'EN \u2192 JP':'JP \u2192 EN'}</button><button class="btn" onclick="bm('${w.id}')">${p.bm?'\u2605':'\u2606'}</button></div>
+<div class="fc" onclick="flipC()"><div class="fc-in ${flip?'f':''}" id="fci">
+<div class="face">${meta}<div class="big" style="${dir?'font-size:2rem':''}">${q}</div><div class="c mute">Tap to flip</div></div>
+<div class="face back">${meta}<div class="c">${dir?`<div class="big" style="margin:0 0 8px">${dispH(w)}</div>`:`<div style="font-size:1.5rem;font-weight:600">${e(w.en)}</div>`}<div>${e(w.kana)}${S.set.rom?' \u00b7 '+e(w.ro):''}</div>${S.set.tl&&w.tl?`<div class="mute">${e(w.tl)}</div>`:''}<span class="tag">${e(w.pos)}</span>${w.ex?`<p class="mute">${e(w.ex)}</p>`:''}</div></div>
+</div></div>
+<div class="row" id="rt" style="margin-top:12px;visibility:${flip?'visible':'hidden'}"><button class="btn bad" onclick="rate('h')">Difficult</button><button class="btn ok" onclick="rate('e')">Easy</button></div>
+<p class="c mute" style="font-size:.8rem">Press Easy 3 times on a card to move it to Learned.</p>`};
+function startQz(){const pool=inB(),ws=shuf(pool).slice(0,10);qz={i:0,s:0,a:null,q:ws.map(w=>({w,o:shuf(shuf(pool.filter(x=>x.id!==w.id&&x.en!==w.en)).slice(0,3).concat(w))}))};render()}
+function pick(j){if(qz.a!==null)return;const {w,o}=qz.q[qz.i],p=P(w.id),c=o[j].id===w.id;qz.a=j;p.seen++;if(c){p.ok++;qz.s++}else p.bad++;bump();save();render()}
+const MQ=()=>{const H=`<div style="margin-bottom:12px">${bsel()}</div>`;
+ if(inB().length<2)return H+`<div class="card c mute">Not enough words for a quiz.</div>`;
+ if(!qz)return H+`<div class="card c">10 multiple-choice questions.<br><br><button class="btn p" onclick="startQz()">Start quiz</button></div>`;
+ if(qz.i>=qz.q.length)return H+`<div class="card c"><div class="n">${qz.s} / ${qz.q.length}</div>Score<br><br><button class="btn p" onclick="startQz()">Try again</button></div>`;
+ const {w,o}=qz.q[qz.i],done=qz.a!==null,right=done&&o[qz.a].id===w.id;
+ return H+`<div class="mute">${qz.i+1} / ${qz.q.length}</div><div class="card"><div class="big">${dispH(w)}</div><div class="c mute">${S.set.rom?e(w.ro):''}</div></div>
+<div class="opts">${o.map((x,j)=>`<button class="btn ${done?(x.id===w.id?'ok':j===qz.a?'bad':''):''}" onclick="pick(${j})">${e(x.en)}${S.set.tl&&x.tl?' · '+e(x.tl):''}</button>`).join('')}</div>
+${done?`<div class="c" style="margin-bottom:10px"><b class="${right?'ok':'bad'}" style="border:0">${right?'Correct!':'Not quite'}</b></div><button class="btn p" style="width:100%" onclick="qz.i++;qz.a=null;render()">Next</button>`:''}`};
+V.quiz=()=>`<h1>Quiz</h1><div class="row" style="margin-bottom:12px"><button class="btn ${qm==='m'?'p':''}" onclick="qm='m';render()">Meaning</button><button class="btn ${qm==='s'?'p':''}" onclick="qm='s';render()">Sentence builder</button></div>`+(qm==='s'?SQ():MQ());
+const sPool=()=>S.sents.filter(s=>(!cb||!s.batch||s.batch===cb)&&(!sbSet||sSet(s)===sbSet));
+function wkeys(w){const p=w.pos||'',j=w.jp.replace(/^[\uff5e\u301c~]/,''),k=[j,w.kana.replace(/^[\uff5e\u301c~]/,'')];if(/verb group 3/.test(p)&&j.endsWith('\u3059\u308b'))k.push(j.slice(0,-2));else if(/verb|i-adjective/.test(p)&&j.length>1&&/[\u308b\u3046\u304f\u3050\u3059\u3064\u306c\u3076\u3080\u3044]$/.test(j))k.push(j.slice(0,-1));return k.filter(x=>x.length>1||KJ.test(x))}
+function sSet(s){if(s.set)return s.set;if(!s.batch)return 0;const t=plainT(s.jp.join('')),ws=S.vocab.filter(w=>w.batch===s.batch);let m=0;ws.forEach((w,i)=>{if(wkeys(w).some(k=>t.includes(k)))m=Math.max(m,Math.floor(i/20)+1)});return m}
+function startSbSet(k){qm='s';sbSet=k;sb=null;go('quiz');startSb()}
+const plainT=t=>String(t).replace(/\[[^\]]*\]/g,'');
+let _rk=null,_rn=-1;
+function rubyMap(){if(_rk&&_rn===S.vocab.length)return _rk;const m={},bad=new Set(),put=(k,r)=>{if(!k||!r||!KJ.test(k))return;if(m[k]&&m[k]!==r)bad.add(k);m[k]=m[k]||r};
+ S.vocab.forEach(w=>{const cl=x=>String(x||'').replace(/^[\uff5e\u301c~]/,''),j=cl(w.jp),k=cl(w.kana),p=w.pos||'';if(!j||!k)return;put(j,k);
+  if(/verb group 3/.test(p)&&j.endsWith('\u3059\u308b')&&k.endsWith('\u3059\u308b'))put(j.slice(0,-2),k.slice(0,-2));
+  else if(/verb|i-adjective/.test(p)&&j.length>1&&k.length>1&&j.slice(-1)===k.slice(-1)&&/[\u308b\u3046\u304f\u3050\u3059\u3064\u306c\u3076\u3080\u3044]$/.test(j))put(j.slice(0,-1),k.slice(0,-1))});
+ bad.forEach(x=>delete m[x]);const ks=Object.keys(m).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+ _rk={m,re:ks.length?new RegExp(ks.join('|'),'g'):null};_rn=S.vocab.length;return _rk}
+function autoRuby(t){const {m,re}=rubyMap();t=String(t);if(!re)return e(t);let out='',last=0,x;re.lastIndex=0;
+ while((x=re.exec(t))){const w=x[0],o=x.index;if(w.length===1&&(KJ.test(t[o-1]||'')||KJ.test(t[o+1]||'')))continue;out+=e(t.slice(last,o))+`<ruby>${e(w)}<rt>${e(m[w])}</rt></ruby>`;last=o+w.length}
+ return out+e(t.slice(last))}
+function fr(t){t=String(t);if(S.set.furi===false)return e(plainT(t));
+ if(/\[[^\]]*\]/.test(t)){let out='',last=0,m;const re=/([\u4e00-\u9fff\u3005]+)\[([^\]]+)\]/g;while((m=re.exec(t))){out+=e(t.slice(last,m.index))+`<ruby>${e(m[1])}<rt>${e(m[2])}</rt></ruby>`;last=re.lastIndex}return out+e(t.slice(last))}
+ return autoRuby(t)}
+function setBank(){const s=sb.q[sb.i];sb.bank=shuf(s.jp.concat(s.extra||[]).map((t,k)=>({t,k})));sb.ans=[];sb.res=null}
+function startSb(){sb={q:shuf(sPool()).slice(0,10),i:0,s:0};setBank();render()}
+function sTap(k){if(sb.res!==null)return;sb.ans=sb.ans.includes(k)?sb.ans.filter(x=>x!==k):sb.ans.concat(k);render()}
+function sCheck(){const s=sb.q[sb.i];sb.res=(g=>g===plainT(s.jp.join(''))||(s.alt||[]).includes(g))(sb.ans.map(k=>plainT(sb.bank.find(b=>b.k===k).t)).join(''));if(sb.res)sb.s++;bump();save();render()}
+function sNext(){sb.i++;if(sb.i<sb.q.length)setBank();render()}
+const SQ=()=>{const H=`<div style="margin-bottom:12px">${bsel()}</div>${sbSet?`<div class="mute" style="margin-bottom:8px">Sentences for Batch ${cb} · Set ${sbSet}</div>`:''}`;
+ if(!sPool().length)return H+`<div class="card c mute">No sentences for this ${sbSet?'set':'batch'} yet. Import some in Settings.</div>`;
+ if(!sb)return H+`<div class="card c">Read the English sentence, then tap the Japanese pieces in the right order.<br><br><button class="btn p" onclick="startSb()">Start</button></div>`;
+ if(sb.i>=sb.q.length)return H+`<div class="card c"><div class="n">${sb.s} / ${sb.q.length}</div>Score<br><br><button class="btn p" onclick="startSb()">Try again</button></div>`;
+ const s=sb.q[sb.i],done=sb.res!==null,tk=k=>sb.bank.find(b=>b.k===k).t;
+ return H+`<div class="mute">${sb.i+1} / ${sb.q.length}</div><div class="card"><div class="mute" style="font-size:.85rem">Build this in Japanese</div><div style="font-size:1.3rem;font-weight:600;margin-top:6px">${e(s.en)}</div>${S.set.tl&&s.tl?`<div class="mute">${e(s.tl)}</div>`:''}${s.grammar?`<div style="margin-top:10px"><button class="tag" style="color:var(--acc);border:0;cursor:pointer;font:inherit;font-size:.75rem" onclick="openG(sb.q[sb.i].grammar)">📖 ${gTag(s.grammar)} ›</button></div>`:''}</div>
+<div class="card" style="min-height:76px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">${sb.ans.length?sb.ans.map(k=>`<button class="btn ${done?(sb.res?'ok':'bad'):''}" onclick="sTap(${k})">${fr(tk(k))}</button>`).join(''):'<span class="mute">Tap the pieces below in order</span>'}</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">${sb.bank.filter(b=>!sb.ans.includes(b.k)).map(b=>`<button class="btn" onclick="sTap(${b.k})">${fr(b.t)}</button>`).join('')}</div>
+${done?`<div class="c" style="margin-bottom:10px"><b class="${sb.res?'ok':'bad'}" style="border:0">${sb.res?'Correct!':'Not quite'}</b>${sb.res?'':`<div class="mute">Answer: ${fr(s.jp.join(''))}</div>`}</div><button class="btn p" style="width:100%" onclick="sNext()">${sb.i+1>=sb.q.length?'Finish':'Next'}</button>`:`<button class="btn p" style="width:100%" ${sb.ans.length?'':'disabled'} onclick="sCheck()">Check</button>`}`};
+const mKey=m=>m.source+'|'+m.no+'|'+String(m.q).slice(0,40);
+V.lib=()=>`<h1>Library</h1><div class="row" style="margin-bottom:12px"><button class="btn ${libTab==='w'?'p':''}" onclick="libTab='w';render()">Words</button><button class="btn ${libTab==='m'?'p':''}" onclick="libTab='m';render()">Mistakes (${S.mist.length})</button></div>`+(libTab==='m'?V.mist():V.libW().replace('<h1>Library</h1>',''));
+const mFil=()=>{const q=mq.toLowerCase();return S.mist.map((m,i)=>({m,i})).filter(({m})=>(!mSec||m.section===mSec)&&(!mHide||!S.mf[mKey(m)])&&(!q||[m.q,m.why,m.tag,m.options.join(' ')].join(' ').toLowerCase().includes(q)))};
+const isNum=c=>typeof c==='number'||/^\d+$/.test(String(c));
+const mCard=({m,i})=>{const done=S.mf[mKey(m)],g=m.tag&&gLookup(m.tag),isC=k=>m.correct!==''&&(isNum(m.correct)?+m.correct===k+1:String(m.correct).trim()===m.options[k]),isM=k=>m.mine!=null&&m.mine!==''&&(isNum(m.mine)?+m.mine===k+1:String(m.mine).trim()===m.options[k]);
+ return `<div class="card"><div class="row" style="margin-bottom:8px"><span><span class="tag">${e(m.section)}</span> <span class="mute" style="font-size:.85rem">${e(m.source)}${m.no?' \u00b7 Q'+m.no:''}</span></span><button class="btn" style="flex:none;min-height:0;padding:4px 10px;font-size:.85rem" onclick="mFix(${i})">${done?'\u2611 Understood':'\u2610 Understood'}</button></div>
+<div style="font-weight:600">${e(m.q)}</div>
+${m.options.length?`<div style="margin-top:8px">${m.options.map((o,k)=>`<div class="${isC(k)?'ok':isM(k)?'bad':''}" style="border:0;padding:3px 0">${k+1}. ${e(o)}${isC(k)?' \u2713 correct':isM(k)?' \u2717 my answer':''}</div>`).join('')}</div>`:(m.correct!==''?`<div class="ok" style="border:0;margin-top:8px">Correct: ${e(m.correct)}</div>`:'')}
+${m.why?`<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)">\ud83d\udca1 ${e(m.why)}</div>`:''}
+${m.tag?(g?`<button class="tag" style="color:var(--acc);border:0;font:inherit;font-size:.75rem;cursor:pointer;margin-top:8px" onclick="openG(S.mist[${i}].tag)">\ud83d\udcd6 ${gTag(m.tag)} \u203a</button>`:`<div class="mute" style="font-size:.8rem;margin-top:8px">\ud83c\udff7 ${e(m.tag)}</div>`):''}</div>`};
+const mRows=L=>L.length?L.map(mCard).join(''):'<div class="card c mute">No mistakes match.</div>';
+function mlRender(){$('#ml').innerHTML=mRows(mFil())}
+function mFix(i){const k=mKey(S.mist[i]);if(S.mf[k])delete S.mf[k];else S.mf[k]=1;save();render()}
+V.mist=()=>{if(!S.mist.length)return `<div class="card c mute">No mistakes yet. Import your mistakes file in Settings.</div>`;
+ const fx=S.mist.filter(m=>S.mf[mKey(m)]).length,secs=[...new Set(S.mist.map(m=>m.section))];
+ return `<div class="mute" style="margin-bottom:8px">${S.mist.length} mistakes \u00b7 ${fx} understood</div><input placeholder="Search" value="${e(mq)}" oninput="mq=this.value;mlRender()">
+<div class="row" style="margin:8px 0"><select onchange="mSec=this.value;render()"><option value="">All sections</option>${secs.map(s=>`<option ${mSec===s?'selected':''}>${e(s)}</option>`).join('')}</select><button class="btn" onclick="mHide=!mHide;render()">${mHide?'Show understood':'Hide understood'}</button></div><div id="ml">${mRows(mFil())}</div>`};
+const match=w=>{const q=lf.q.toLowerCase();return(!q||[w.jp,w.kana,w.ro,w.en,w.tl].join(' ').toLowerCase().includes(q))&&(!lf.cat||w.cat===lf.cat)&&(!lf.st||(lf.st==='bm'?(S.p[w.id]||{}).bm:stOf(w)===lf.st))};
+const rows=L=>L.length?L.map(w=>`<div class="li"><span class="num">${S.vocab.indexOf(w)+1}</span><div><b>${dispH(w)}</b> <span class="tag">B${w.batch}</span> <span class="tag">${e(w.pos)}</span><br><span class="mute">${S.set.rom?e(w.ro)+' · ':''}${e(w.en)}${S.set.tl&&w.tl?' · '+e(w.tl):''}</span></div><button class="btn" onclick="bm('${w.id}')">${(S.p[w.id]||{}).bm?'★':'☆'}</button></div>`).join(''):`<div class="c mute">No words found.</div>`;
+function lfRender(){$('#ll').innerHTML=rows(S.vocab.filter(match))}
+V.libW=()=>{const cats=[...new Set(S.vocab.map(w=>w.cat).filter(Boolean))];return `<h1>Library</h1>
+<input placeholder="Search" value="${e(lf.q)}" oninput="lf.q=this.value;lfRender()">
+<div class="row" style="margin:8px 0"><select onchange="lf.cat=this.value;render()"><option value="">All categories</option>${cats.map(c=>`<option ${lf.cat===c?'selected':''}>${e(c)}</option>`).join('')}</select>
+<select onchange="lf.st=this.value;render()">${[['','All status'],['new','New'],['learning','Learning'],['learned','Learned'],['bm','Bookmarked']].map(o=>`<option value="${o[0]}" ${lf.st===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+<div class="card" id="ll">${rows(S.vocab.filter(match))}</div>`};
+V.stats=()=>{const tot=Math.max(TOTAL,S.vocab.length),ps=Object.values(S.p),lrn=S.vocab.filter(w=>stOf(w)==='learned').length,ok=ps.reduce((a,p)=>a+p.ok,0),bd=ps.reduce((a,p)=>a+p.bad,0),
+ days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[d,S.log[day(d)]||0]}),mx=Math.max(1,...days.map(d=>d[1]));
+ return `<h1>Stats</h1>
+<div class="grid"><div class="card"><div class="n">${tot?Math.round(lrn/tot*100):0}%</div>Complete</div><div class="card"><div class="n">${ok+bd?Math.round(ok/(ok+bd)*100):0}%</div>Accuracy</div>
+<div class="card"><div class="n">${lrn}</div>Learned</div><div class="card"><div class="n">${tot-lrn}</div>Remaining</div></div>
+<div class="card" style="margin-top:12px"><b>Last 7 days</b><br><div class="bars">${days.map(d=>`<div title="${d[1]}" style="height:${d[1]/mx*100}%"></div>`).join('')}</div>
+<div class="row mute" style="font-size:.75rem;text-align:center">${days.map(d=>`<span>${['S','M','T','W','T','F','S'][d[0].getDay()]}</span>`).join('')}</div></div>
+<div class="card">🔥 Streak: ${streak()} days</div><div class="card">📥 Imported: ${S.vocab.length} / ${TOTAL} words</div>`};
+function setv(k,v){S.set[k]=v;save();render();if(k==='timer')tRender()}
+function imp(){try{const o=JSON.parse($('#imp').value.trim());backupNow('before import');
+ if(o&&o.vocab&&o.set){S=normalize(o);Object.keys(PARTS).forEach(k=>{STORE.last[k]=''});save();msg='Backup restored.'}
+ else{const a=Array.isArray(o)?o:(o.vocab||[]);if(!Array.isArray(a))throw 0;
+  if(a.length&&S.vocab.some(w=>w.ph)){S.vocab=S.vocab.filter(w=>{if(w.ph)delete S.p[w.id];return !w.ph});S.stories={};S.sg={};S.sents=S.sents.filter(s=>!s.ph)}
+  const oldp={};if(im==='r'){const bset=new Set(a.map(x=>+x.batch).filter(Boolean));S.vocab.forEach(w=>{if(bset.has(w.batch)){oldp[w.jp+'|'+w.kana]=S.p[w.id];delete S.p[w.id]}});S.vocab=S.vocab.filter(w=>!bset.has(w.batch));if(Array.isArray(o.sentences)&&o.sentences.length)S.sents=S.sents.filter(s=>!bset.has(s.batch))}
+  const seen=new Set(S.vocab.map(w=>w.jp+'|'+w.kana)),ids=new Set(S.vocab.map(w=>w.id));let add=0,dup=0;
+  a.forEach((x,i)=>{const jp=x.jp||x.kanji||x.word||'',kana=x.kana||x.reading||'',key=jp+'|'+kana;if(!(jp||kana)||seen.has(key)){dup++;return}
+   let id=String(x.id||'').replace(/[^\w-]/g,'')||'i'+Date.now()+'_'+i;while(ids.has(id))id+='x';ids.add(id);seen.add(key);
+   if(oldp[key])S.p[id]=oldp[key];S.vocab.push({id,batch:+x.batch||Math.floor(S.vocab.length/BS)+1,jp:jp||kana,kana:kana||jp,ro:x.ro||x.romaji||'',en:x.en||x.english||x.meaning||'',tl:x.tl||x.tagalog||'',pos:x.pos||'',cat:x.cat||x.category||'',ex:x.ex||x.example||''});add++});
+  if(o.stories)Object.assign(S.stories,o.stories);
+  if(o.storyGrammar)Object.assign(S.sg,o.storyGrammar);
+  if(Array.isArray(o.sentences)&&o.sentences.length)S.sents=S.sents.filter(s=>!s.ph);
+  if(Array.isArray(o.sentences))o.sentences.forEach(x=>{const jp=Array.isArray(x.jp)?x.jp.map(String):String(x.jp||'').split(/[\s|]+/).filter(Boolean);if(x.en&&jp.length&&!S.sents.some(z=>plainT(z.jp.join(''))===plainT(jp.join(''))))S.sents.push({batch:+x.batch||0,en:String(x.en),tl:x.tl||'',jp,extra:(x.extra||[]).map(String),alt:(x.alt||[]).map(a=>plainT(a)),set:+x.set||0,grammar:x.grammar?String(x.grammar):''})});
+  let gAdd=0,gDup=0;const gcl=x=>({level:String(x.level||'N4').toUpperCase(),no:+x.no||0,pattern:String(x.pattern||'').trim(),meaning:String(x.meaning||''),form:String(x.form||''),tl:String(x.tl||''),examples:(Array.isArray(x.examples)?x.examples:[]).slice(0,3).map(z=>({jp:String(z.jp||''),en:String(z.en||'')})),note:String(x.note||'')});
+  if(Array.isArray(o.grammar))o.grammar.forEach(x=>{const c=gcl(x);if(!c.pattern)return;const ex=S.gram.find(z=>gKey(z)===gKey(c));if(ex){if(im==='r')Object.assign(ex,c);else gDup++;return}S.gram.push(c);gAdd++});
+  let mAdd=0,mDup=0;const mcl=x=>({source:String(x.source||'Mock exam'),no:+x.no||0,section:String(x.section||'Other'),q:String(x.q||''),options:(Array.isArray(x.options)?x.options:[]).map(String),correct:x.correct==null?'':x.correct,mine:x.mine==null?null:x.mine,why:String(x.why||''),tag:String(x.tag||'')});
+  if(Array.isArray(o.mistakes))o.mistakes.forEach(x=>{const c=mcl(x);if(!c.q&&!c.why)return;const ex=S.mist.find(z=>mKey(z)===mKey(c));if(ex){if(im==='r')Object.assign(ex,c);else mDup++;return}S.mist.push(c);mAdd++});
+  save();msg=(a.length||(!o.grammar&&!o.mistakes)?`Imported! ${add} words added${dup?', '+dup+' skipped as duplicates':''}${im==='r'?' (batch replaced)':''}. Total: ${S.vocab.length} words, ${S.sents.length} sentences, ${Object.keys(S.stories).length} stories.`:'Imported!')+(o.grammar?` Grammar: ${gAdd} added${gDup?', '+gDup+' duplicates skipped':''}. Totals: N5 ${gc('N5')}/${GT.N5}, N4 ${gc('N4')}/${GT.N4}${gc('N3')?', N3 '+gc('N3'):''}.`:'')+(o.mistakes?` Mistakes: ${mAdd} added${mDup?', '+mDup+' duplicates skipped':''}. Total: ${S.mist.length}.`:'')}
+}catch(x){msg='Invalid JSON. Paste an array of words, or an object with vocab and stories.'}Q=[];qz=null;sb=null;render();toast((/^Invalid/.test(msg)?'❌ ':'✅ ')+msg,/^Invalid/.test(msg))}
+function impFile(i){Promise.all([...i.files].map(f=>f.text())).then(a=>a.forEach(t=>{$('#imp').value=t;imp()}))}
+function cp(){const t=$('#exp');t.select();try{navigator.clipboard.writeText(t.value)}catch(x){}}
+async function reset(){if(!rst){rst=1;render();return}await backupNow('before reset');for(const k of Object.keys(PARTS))await kvDel(k);await kvDel('meta');try{localStorage.removeItem('n4app')}catch(x){}location.reload()}
+V.set=()=>{const s=S.set,sel=(k,o)=>`<select onchange="setv('${k}',this.value)">${o.map(x=>`<option value="${x[0]}" ${s[k]===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>`,
+ tog=k=>`<select onchange="setv('${k}',this.value==='1')"><option value="1" ${s[k]?'selected':''}>On</option><option value="0" ${s[k]?'':'selected'}>Off</option></select>`;
+ return `<h1>Settings</h1><button class="btn" style="width:100%;margin-bottom:12px" onclick="gq='';go('gram')">📖 Grammar patterns (${gList().length})</button><div class="card"><b>Study timer</b><p class="mute" style="margin:4px 0 8px">Starts a floating timer you can drag and minimize. It only shows while a timer is on. It fades after 3 seconds; double-tap it to bring it back.</p>
+<div class="row"><input id="stm" type="number" min="1" max="180" value="${TM.min}" aria-label="Minutes"><button class="btn p" onclick="tStartSettings()">Start timer</button></div>
+<div class="row" style="margin-top:8px">${[5,10,15,25].map(m=>`<button class="btn" onclick="$('#stm').value=${m}">${m} min</button>`).join('')}</div>
+${TM.on?`<div class="row" style="margin-top:10px"><span class="mute">Timer is on: <b class="tclock">${tFmt(tLeft())}</b></span><button class="btn bad" onclick="tClose()">Stop and hide</button></div>`:''}</div><div class="card">
+<label class="s">Accent color</label><div class="sws">${[['indigo','#8fa8ee'],['sakura','#f08cac'],['matcha','#8fcf9b'],['vermilion','#f09a85']].map(a=>`<button aria-label="${a[0]}" class="${(s.accent||'indigo')===a[0]?'on':''}" style="background:${a[1]}" onclick="setv('accent','${a[0]}')"></button>`).join('')}</div>
+<label class="s">Text size</label>${sel('fs',[['15px','Small'],['16px','Normal'],['18px','Large'],['20px','Extra large']])}
+<label class="s">Show words as</label>${sel('disp',[['kanji','Kanji'],['kana','Kana only']])}
+<label class="s">Show romaji</label>${tog('rom')}
+<label class="s">Show Tagalog meanings</label>${tog('tl')}
+<label class="s">Show furigana (stories and cards)</label>${tog('furi')}
+<label class="s">Daily goal (cards)</label><input type="number" min="1" max="500" value="${s.goal}" onchange="setv('goal',Math.max(1,+this.value||20))"></div>
+<div class="card"><b>Data safety</b><p class="mute" style="margin:6px 0">Version ${APP_V} \u00b7 storage: ${DB.mode==='idb'?'IndexedDB':'localStorage'} \u00b7 kept permanently: ${STORE.persist==null?'unknown':STORE.persist?'yes':'no'}<br>Last saved: ${STORE.saved?new Date(STORE.saved).toLocaleString():'nothing changed yet'}</p><p style="margin:6px 0">${(()=>{const c=cnt();return 'Words '+c.words+' \u00b7 Sentences '+c.sentences+' \u00b7 Grammar '+c.grammar+' \u00b7 Mistakes '+c.mistakes})()}</p><button class="btn p" style="width:100%" onclick="backupNow('manual').then(()=>{toast('\u2705 Backup saved');render()})">Make a backup now</button><div id="baks" style="margin-top:10px"></div></div>
+<div class="card"><b>Import words and stories</b><p class="mute" style="margin:4px 0">JSON: {"vocab":[{"jp","kana","ro","en","tl","pos","cat","ex","batch"}],"stories":{"1":"text"},"sentences":[{"en":"I eat sushi.","jp":["私は","寿司を","食べます"],"extra":["が"],"batch":1}]}. Words fill batches of ${BS} in order unless "batch" is set. Duplicates are skipped.</p>
+<textarea id="imp" placeholder='{"vocab":[...],"stories":{"1":"..."}}'></textarea><label class="s" style="margin-top:0">If a word already exists</label><select onchange="im=this.value" style="margin-bottom:10px"><option value="s" ${im==='s'?'selected':''}>Skip it</option><option value="r" ${im==='r'?'selected':''}>Replace the whole batch (keeps your progress)</option></select><label class="s">Choose .json file(s)</label><input type="file" accept=".json,application/json" multiple onchange="impFile(this)" style="margin-bottom:10px"><button class="btn p" style="width:100%;margin-top:8px" onclick="imp()">Import</button>${msg?`<p><b>${e(msg)}</b></p>`:''}</div>
+<div class="card"><b>Backup</b><p class="mute" style="margin:4px 0">Copy this text and keep it safe. To restore, paste it in the import box.</p>
+<textarea id="exp" readonly>${e(JSON.stringify(S))}</textarea><button class="btn" style="width:100%;margin-top:8px" onclick="cp()">Copy backup</button></div>
+<button class="btn ${rst?'bad':''}" style="width:100%" onclick="reset()">${rst?'Tap again to erase everything':'Reset all data'}</button>`};
+/* ---- floating study timer ---- */
+const TM={on:false,x:null,y:null,open:false,min:25,left:25*60000,end:0,run:false,done:false};
+try{Object.assign(TM,JSON.parse(localStorage.getItem('n4tmr')||'{}'))}catch(x){}
+let AC;
+const tSave=()=>{try{localStorage.setItem('n4tmr',JSON.stringify(TM))}catch(x){}};
+const tLeft=()=>TM.run?Math.max(0,TM.end-Date.now()):TM.left;
+const tFmt=ms=>{const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function tBeepInit(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume()}catch(x){}}
+function tAlarm(){toast('\u23f0 Time is up!');try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(x){}
+ try{if(AC)[0,.35,.7].forEach(d=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+d);o.stop(AC.currentTime+d+.2)})}catch(x){}}
+function tClamp(){const t=$('#tmr');if(!t||TM.x==null)return;const w=t.offsetWidth||120,hh=t.offsetHeight||40;TM.x=Math.min(Math.max(0,TM.x),Math.max(0,innerWidth-w));TM.y=Math.min(Math.max(0,TM.y),Math.max(0,innerHeight-hh))}
+function tPos(){const t=$('#tmr');if(!t)return;t.style.left=TM.x+'px';t.style.top=TM.y+'px'}
+function tDrag(el,onTap){if(!el)return;let sx,sy,ox,oy,mv=0,id=null;
+ el.addEventListener('pointerdown',ev=>{if(ev.target.closest&&ev.target.closest('button,input'))return;id=ev.pointerId;try{el.setPointerCapture(id)}catch(x){}const r=$('#tmr').getBoundingClientRect();sx=ev.clientX;sy=ev.clientY;ox=r.left;oy=r.top;mv=0;ev.preventDefault()});
+ el.addEventListener('pointermove',ev=>{if(id===null)return;const dx=ev.clientX-sx,dy=ev.clientY-sy;mv=Math.max(mv,Math.abs(dx)+Math.abs(dy));TM.x=ox+dx;TM.y=oy+dy;tClamp();tPos()});
+ const end=()=>{if(id===null)return;id=null;tClamp();tPos();tSave();if(mv<6&&onTap)onTap()};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+let tDimT;
+function tWake(){const t=$('#tmr');if(!t)return;clearTimeout(tDimT);t.classList.remove('dim');tDimT=setTimeout(()=>{if(!TM.done&&TM.on)t.classList.add('dim')},3000)}
+function tRender(){const t=$('#tmr');if(!t)return;
+ if(!TM.on){t.innerHTML='';return}
+ if(TM.x==null){TM.x=Math.max(8,innerWidth-130);TM.y=Math.max(8,innerHeight-150)}
+ const clk=`<span class="tclock">${tFmt(tLeft())}</span>`;
+ if(!TM.open){t.innerHTML=`<div class="pill ${TM.done?'done':''}" id="tpl" role="button" aria-label="Open timer">\u23f1 ${clk}</div>`;tDrag($('#tpl'),tOpen)}
+ else{t.innerHTML=`<div class="tw"><div class="th" id="thd"><span>\u23f1 Timer \u00b7 drag here</span><span><button class="btn" style="min-height:0;padding:2px 12px" onclick="tMin()" aria-label="Minimize">\u2013</button> <button class="btn" style="min-height:0;padding:2px 12px" onclick="tClose()" aria-label="Close timer">\u00d7</button></span></div>
+<div class="tt tclock">${tFmt(tLeft())}</div>${TM.done?'<div class="c" style="font-weight:700;color:var(--bad)">\u23f0 Time is up!</div>':''}
+<div class="tp">${[5,10,15,25].map(m=>`<button class="btn ${TM.min===m?'p':''}" onclick="tSet(${m})">${m}m</button>`).join('')}</div>
+<div class="row" style="gap:6px"><input type="number" min="1" max="180" value="${TM.min}" onchange="tSet(+this.value)" aria-label="Minutes" style="padding:6px"><button class="btn p" onclick="tToggle()">${TM.done?'Dismiss':TM.run?'Pause':'Start'}</button><button class="btn" onclick="tReset()">Reset</button></div></div>`;tDrag($('#thd'),null)}
+ tClamp();tPos()}
+function tSet(m){m=Math.max(1,Math.min(180,Math.round(m)||25));TM.min=m;TM.left=m*60000;TM.run=false;TM.done=false;tSave();tRender()}
+function tToggle(){if(TM.done){tClose();return}if(TM.run){TM.left=Math.max(0,TM.end-Date.now());TM.run=false}else{if(TM.left<=0)TM.left=TM.min*60000;TM.end=Date.now()+TM.left;TM.run=true;tBeepInit()}tSave();tRender()}
+function tReset(){TM.run=false;TM.done=false;TM.left=TM.min*60000;tSave();tRender()}
+function tClose(){TM.on=false;TM.run=false;TM.done=false;TM.left=TM.min*60000;tSave();tRender();if(view==='set')render()}
+function tStartSettings(){const m=Math.max(1,Math.min(180,Math.round(+$('#stm').value)||25));TM.min=m;TM.left=m*60000;TM.end=Date.now()+TM.left;TM.run=true;TM.done=false;TM.on=true;TM.open=false;tBeepInit();tSave();tRender();tWake();render();toast('\u23f1 Timer started: '+m+' min')}
+function tMin(){TM.open=false;tSave();tRender()}
+function tOpen(){TM.open=true;tSave();tRender()}
+function tTick(){const l=tLeft();document.querySelectorAll('.tclock').forEach(x=>{x.textContent=tFmt(l)});if(TM.run&&l<=0){TM.run=false;TM.left=0;TM.done=true;tSave();tAlarm();tRender();tWake()}}
+if(TM.run&&TM.end-Date.now()<=0){if(Date.now()-TM.end>600000){TM.on=false;TM.run=false;TM.done=false;TM.left=TM.min*60000}else{TM.run=false;TM.left=0;TM.done=true}}
+setInterval(tTick,250);
+if(typeof addEventListener==='function')addEventListener('resize',()=>{tClamp();tPos()});
+let dtT=0,dx0=0,dy0=0;
+function tDown(ev){dx0=ev.clientX;dy0=ev.clientY}
+function tUp(ev){if(Math.abs(ev.clientX-dx0)+Math.abs(ev.clientY-dy0)>10)return;const now=Date.now();if(now-dtT<400){dtT=0;tWake()}else dtT=now}
+{const el=$('#tmr');if(el&&el.addEventListener){el.addEventListener('pointerdown',tDown);el.addEventListener('pointerup',tUp)}}
+tRender();if(TM.on)tWake();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+boot();
+</script></body></html>
